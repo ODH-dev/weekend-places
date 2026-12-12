@@ -1,0 +1,91 @@
+/* 대표 색: 파란하늘색. 여기 값만 바꾸면 앱 전체 색이 바뀌어요 */
+:root {
+  --sky: #4FB3E8;
+  --sky-dark: #1E88C7;
+  --sky-light: #E8F6FD;
+  --text: #1F2D3A;
+  --muted: #5B6B78;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--text);
+  background: var(--sky-light);
+  word-break: keep-all; /* 한국어 단어가 중간에서 끊기지 않게 */
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--sky), var(--sky-dark));
+  color: #fff;
+  text-align: center;
+  padding: 48px 20px 40px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 2.2rem; }
+.intro { margin: 0; font-size: 1.1rem; opacity: 0.95; }
+
+.container { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+
+.regions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px; }
+.region-btn {
+  border: 2px solid var(--sky);
+  background: #fff;
+  color: var(--sky-dark);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.region-btn:hover { background: var(--sky-light); }
+.region-btn.active { background: var(--sky); color: #fff; }
+
+.status { text-align: center; color: var(--muted); margin: 8px 0 20px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(30, 136, 199, 0.12);
+  border-top: 5px solid var(--sky);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card h2 { margin: 0; font-size: 1.2rem; }
+.kind {
+  align-self: flex-start;
+  background: var(--sky-light);
+  color: var(--sky-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.desc { margin: 0; color: var(--muted); line-height: 1.5; flex: 1; }
+.source { color: var(--sky-dark); font-size: 0.9rem; text-decoration: none; }
+.source:hover { text-decoration: underline; }
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: #fff;
+  border-radius: 14px;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* 휴대폰처럼 좁은 화면 */
+@media (max-width: 480px) {
+  .hero { padding: 36px 16px 28px; }
+  .hero h1 { font-size: 1.8rem; }
+  .cards { grid-template-columns: 1fr; }
+}

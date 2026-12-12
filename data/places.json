@@ -1,0 +1,75 @@
+{
+  "regions": ["부산 해운대", "제주도"],
+  "places": [
+    {
+      "region": "부산 해운대",
+      "name": "해운대해수욕장",
+      "desc": "부산을 대표하는 국내 최대 규모의 해수욕장",
+      "kind": "바다",
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=74124"
+    },
+    {
+      "region": "부산 해운대",
+      "name": "동백섬",
+      "desc": "해수욕장 남쪽 끝의 섬, 바다 산책로가 인기",
+      "kind": "섬",
+      "source": "https://www.khan.co.kr/article/201301081049542/amp"
+    },
+    {
+      "region": "부산 해운대",
+      "name": "누리마루 APEC하우스",
+      "desc": "2005년 APEC 정상회의가 열린 동백섬 회의장",
+      "kind": "건축",
+      "source": "https://www.busan.go.kr/nurimaru/english.jsp"
+    },
+    {
+      "region": "부산 해운대",
+      "name": "달맞이길",
+      "desc": "바다와 송림이 어우러진 해운대 동쪽 언덕길",
+      "kind": "산책로",
+      "source": "https://www.khan.co.kr/article/201301081049542/amp"
+    },
+    {
+      "region": "부산 해운대",
+      "name": "해운대 블루라인파크 해변열차",
+      "desc": "옛 철길을 따라 미포~송정 바다를 달리는 열차",
+      "kind": "열차",
+      "source": "https://www.segye.com/newsView/20210618507796"
+    },
+    {
+      "region": "부산 해운대",
+      "name": "청사포 다릿돌전망대",
+      "desc": "바닥이 투명한 바다 위 스카이워크 전망대",
+      "kind": "전망대",
+      "source": "https://www.segye.com/newsView/20210618507796"
+    },
+    {
+      "region": "부산 해운대",
+      "name": "송정해수욕장",
+      "desc": "파도가 순해 서핑 입문하기 좋은 해변",
+      "kind": "바다",
+      "source": "https://www.segye.com/newsView/20210618507796"
+    },
+    {
+      "region": "부산 해운대",
+      "name": "장산",
+      "desc": "해운대 중심에 솟은 산, 옛 유물과 전설이 있음",
+      "kind": "산",
+      "source": "https://www.khan.co.kr/article/201301081049542/amp"
+    },
+    {
+      "region": "부산 해운대",
+      "name": "부산아쿠아리움",
+      "desc": "다양한 해양생물을 볼 수 있는 대형 수족관",
+      "kind": "수족관",
+      "source": "https://www.khan.co.kr/article/201301081049542/amp"
+    },
+    {
+      "region": "부산 해운대",
+      "name": "마린시티",
+      "desc": "고층 빌딩 스카이라인과 야경이 멋진 해안 거리",
+      "kind": "야경",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    }
+  ]
+}

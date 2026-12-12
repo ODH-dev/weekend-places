@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>부산 해운대</title>
+  <meta name="claude:search" content="지역 버튼을 고르면 그 지역에서 갈 만한 여행지를 카드로 보여 주는 주말 여행 안내 웹앱. 하늘색 헤더 아래 장소 이름, 종류, 짧은 설명, 출처 링크가 담긴 카드가 격자로 놓여요.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>부산 해운대</h1>
+    <p class="intro">이번 주말, 어디 갈지 고민될 때</p>
+  </header>
+
+  <main class="container">
+    <!-- 지역 버튼은 places.json 의 regions 로 자동으로 만들어져요 -->
+    <nav id="regions" class="regions" aria-label="지역 선택"></nav>
+
+    <p id="status" class="status">불러오는 중이에요…</p>
+
+    <!-- 장소 카드가 여기에 들어가요 -->
+    <section id="cards" class="cards"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
