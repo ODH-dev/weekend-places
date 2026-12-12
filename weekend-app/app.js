@@ -7,11 +7,13 @@ const cardsEl = document.getElementById("cards");
 const statusEl = document.getElementById("status");
 
 let places = [];
+let dataUrl = ""; // 실제로 데이터를 읽어 온 주소 (images 폴더를 찾을 때 써요)
 
 // 2) fetch 로 JSON 파일을 읽어 와요
 function loadData(i = 0) {
   return fetch(DATA_URLS[i]).then((res) => {
     if (!res.ok) throw new Error("파일을 찾지 못했어요");
+    dataUrl = res.url;
     return res.json();
   }).catch((err) => {
     if (i + 1 < DATA_URLS.length) return loadData(i + 1); // 다음 주소로 다시 시도
@@ -65,7 +67,26 @@ function showRegion(region) {
   list.forEach((p) => cardsEl.appendChild(makeCard(p)));
 }
 
-// 5) 장소 하나로 카드 하나를 만들어요
+// 5) 카드 맨 위 사진을 만들어요. 사진이 없거나 깨지면 장소 이름이 적힌 자리표시를 보여 줘요
+function makePhoto(place) {
+  const empty = document.createElement("div");
+  empty.className = "photo photo-empty";
+  empty.textContent = place.name;
+  empty.setAttribute("aria-hidden", "true"); // 이름은 아래 제목에서 읽어 줘요
+  if (!place.image) return empty;
+
+  const img = document.createElement("img");
+  img.className = "photo";
+  img.alt = place.name;
+  img.loading = "lazy"; // 화면에 가까워질 때 불러와요
+  img.decoding = "async";
+  img.addEventListener("error", () => img.replaceWith(empty));
+  // "images/..." 주소는 data 폴더의 바로 위 폴더에서 찾아요 (http 주소는 그대로)
+  img.src = new URL(place.image, new URL("../", dataUrl)).href;
+  return img;
+}
+
+// 6) 장소 하나로 카드 하나를 만들어요
 function makeCard(place) {
   const card = document.createElement("article");
   card.className = "card";
@@ -81,7 +102,7 @@ function makeCard(place) {
   desc.className = "desc";
   desc.textContent = place.desc;
 
-  card.append(kind, name, desc);
+  card.append(makePhoto(place), kind, name, desc);
 
   if (place.source) {
     const link = document.createElement("a");
