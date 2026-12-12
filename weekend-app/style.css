@@ -1,8 +1,9 @@
-/* 대표 색: 파란하늘색. 여기 값만 바꾸면 앱 전체 색이 바뀌어요 */
+/* 대표 색: 해운대 해변색(바다의 청록 물빛). 여기 값만 바꾸면 앱 전체 색이 바뀌어요 */
 :root {
-  --sky: #4FB3E8;
-  --sky-dark: #1E88C7;
-  --sky-light: #E8F6FD;
+  --sky: #0E8591;        /* 대표 색 (흰 글자 대비 4.39:1) */
+  --sky-dark: #08606A;   /* 진한 대표 색: 버튼·링크 글자 (흰 글자 대비 7.26:1) */
+  --sky-light: #E6F7F8;  /* 연한 대표 색: 배경 */
+  --shadow: rgba(14, 133, 145, 0.15); /* 카드 그림자 */
   --text: #1F2D3A;
   --muted: #5B6B78;
 }
@@ -40,7 +41,7 @@ body {
   cursor: pointer;
 }
 .region-btn:hover { background: var(--sky-light); }
-.region-btn.active { background: var(--sky); color: #fff; }
+.region-btn.active { background: var(--sky-dark); border-color: var(--sky-dark); color: #fff; }
 
 .status { text-align: center; color: var(--muted); margin: 8px 0 20px; }
 
@@ -53,7 +54,7 @@ body {
   background: #fff;
   border-radius: 14px;
   padding: 18px;
-  box-shadow: 0 2px 8px rgba(30, 136, 199, 0.12);
+  box-shadow: 0 2px 8px var(--shadow);
   border-top: 5px solid var(--sky);
   display: flex;
   flex-direction: column;
