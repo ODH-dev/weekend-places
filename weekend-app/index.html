@@ -17,6 +17,11 @@
     <!-- 지역 버튼은 places.json 의 regions 로 자동으로 만들어져요 -->
     <nav id="regions" class="regions" aria-label="지역 선택"></nav>
 
+    <!-- 비 오는 날용: 누르면 실내(indoor: true) 장소만 보여요. 지역 버튼과 같은 모양을 써요 -->
+    <div class="regions">
+      <button id="indoor-toggle" class="region-btn" type="button" aria-pressed="false">☔ 실내만</button>
+    </div>
+
     <p id="status" class="status">불러오는 중이에요…</p>
 
     <!-- 장소 카드가 여기에 들어가요 -->

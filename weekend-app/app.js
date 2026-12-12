@@ -7,6 +7,17 @@ const cardsEl = document.getElementById("cards");
 const statusEl = document.getElementById("status");
 
 let places = [];
+let currentRegion = ""; // 지금 보고 있는 지역
+let indoorOnly = false; // '실내만' 버튼이 켜져 있는지
+
+// '실내만' 버튼: 누를 때마다 켜짐/꺼짐이 바뀌고, 지금 지역을 다시 그려요
+const indoorBtn = document.getElementById("indoor-toggle");
+indoorBtn.addEventListener("click", () => {
+  indoorOnly = !indoorOnly;
+  indoorBtn.classList.toggle("active", indoorOnly);
+  indoorBtn.setAttribute("aria-pressed", String(indoorOnly));
+  if (currentRegion) showRegion(currentRegion);
+});
 
 // 2) fetch 로 JSON 파일을 읽어 와요
 function loadData(i = 0) {
@@ -45,23 +56,32 @@ function makeRegionButtons(regions) {
 
 // 4) 고른 지역의 장소만 카드로 그려요
 function showRegion(region) {
-  document.querySelectorAll(".region-btn").forEach((btn) => {
+  currentRegion = region;
+  // 지역 버튼만 골라요('실내만' 버튼의 켜짐 표시는 건드리지 않게)
+  regionsEl.querySelectorAll(".region-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.textContent === region);
   });
 
-  const list = places.filter((p) => p.region === region);
+  let list = places.filter((p) => p.region === region);
+  const allCount = list.length;
+  if (indoorOnly) list = list.filter((p) => p.indoor === true); // 실내 장소만 남겨요
   cardsEl.innerHTML = "";
 
   if (list.length === 0) {
     statusEl.textContent = "";
     const empty = document.createElement("div");
     empty.className = "empty";
-    empty.textContent = `${region} 장소는 아직 준비 중이에요. 조금만 기다려 주세요!`;
+    empty.textContent =
+      indoorOnly && allCount > 0
+        ? `${region}에는 아직 실내 장소가 없어요. '실내만'을 끄면 전체 ${allCount}곳을 볼 수 있어요.`
+        : `${region} 장소는 아직 준비 중이에요. 조금만 기다려 주세요!`;
     cardsEl.appendChild(empty);
     return;
   }
 
-  statusEl.textContent = `${region}에서 갈 만한 곳 ${list.length}곳`;
+  statusEl.textContent = indoorOnly
+    ? `${region}에서 비 와도 갈 수 있는 실내 ${list.length}곳`
+    : `${region}에서 갈 만한 곳 ${list.length}곳`;
   list.forEach((p) => cardsEl.appendChild(makeCard(p)));
 }
 
